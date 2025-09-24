@@ -19,11 +19,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
+import os # Add this import
+
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-125#qlr4dewvls$$cs#!rm8#@q)wgu3n$jl7p=762w6z4cs6cx'
+# It's best practice to load this from an environment variable
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-125#qlr4dewvls$$cs#!rm8#@q)wgu3n$jl7p=762w6z4cs6cx')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DJANGO_DEBUG', '') != 'False'
 
 ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
 
@@ -76,8 +79,14 @@ WSGI_APPLICATION = 'DriveEaze.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'djongo',
+        'NAME': 'drive_eaze_db', # Your MongoDB database name
+        'CLIENT': {
+            'host': 'mongodb://localhost:27017/', # Your MongoDB connection string
+            'authMechanism': 'SCRAM-SHA-1', # Or 'SCRAM-SHA-256', 'MONGODB-CR', etc. if authentication is enabled
+            # 'username': 'your_username', # Uncomment and fill if authentication is required
+            # 'password': 'your_password', # Uncomment and fill if authentication is required
+        }
     }
 }
 
@@ -124,3 +133,7 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 MEDIA_URL='/media/'
 MEDIA_ROOT=BASE_DIR/'media'
+
+# Authentication settings
+LOGIN_URL = 'user_login' # Redirect here if @login_required fails
+LOGOUT_REDIRECT_URL = 'home' # Redirect here after logout

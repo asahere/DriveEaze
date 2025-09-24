@@ -60,30 +60,13 @@
 
   <div class="form-box">
     <h2>Personal Details</h2>
-    <form action="{% url 'user_car_reg' %}" method="POST" enctype="multipart/form-data">
+    <form action="{% url 'user_personal_reg' %}" method="POST">
       {% csrf_token %}
-      <label for="first_name">First Name</label>
-      <input type="text" id="first_name" name="first_name" required>
-
-      <label for="last_name">Last Name</label>
-      <input type="text" id="last_name" name="last_name" required>
-
-      <label for="email">Email</label>
-      <input type="email" id="email" name="email" required>
-
-      <label for="address">Address</label>
-      <textarea id="address" name="address" rows="2" required></textarea>
-
-      <label for="pincode">Pin Code</label>
-      <input type="text" id="pincode" name="pincode" required>
-
-      <label for="phone">Phone Number</label>
-      <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" placeholder="10-digit number" required>
-
-      <label for="blood_group">Blood Group</label>
-      <input type="text" id="blood_group" name="blood_group" placeholder="e.g., A+, O-" required>
-
-      
+      {% for field in form %}
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {{ field.errors }}
+      {% endfor %}
       <button type="submit" class="next-button">Next</button>
     </form>
   </div>

@@ -106,8 +106,8 @@
         
         <form action="{% url 'user_login' %}" method="POST">
             {% csrf_token %}
-            <input type="text" placeholder="Username" name="username" required>
-            <input type="password" placeholder="Password" name="password" required>
+            {{ form.username }}
+            {{ form.password }}
             <button type="submit">Login</button>
         </form>
         

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Driver Registration</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: skyblue; margin: 0; padding: 20px; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; }
+    .container { background: #fff; padding: 30px; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); width: 100%; max-width: 450px; }
+    h2 { text-align: center; color: #fff; background: rgb(30, 109, 167); padding: 12px; border-radius: 10px; margin-bottom: 20px; font-size: 22px; }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 6px; font-weight: bold; color: #333; }
+    .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; }
+    .btn { width: 100%; background: rgb(30, 109, 167); color: #fff; padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; margin-top: 10px; }
+    .btn:hover { background: #0056b3; }
+    .errorlist { color: red; font-size: 0.8em; list-style-type: none; padding: 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Driver Registration</h2>
+    <form action="{% url 'driver_register' %}" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <h3>Personal Details</h3>
+        {% for field in user_form %}
+            <div class="form-group">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.errors %}
+                    <div class="errorlist">{{ field.errors }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <hr style="margin: 20px 0;">
+
+        <h3>Profile & Documents</h3>
+        {% for field in profile_form %}
+            <div class="form-group">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.errors %}
+                    <div class="errorlist">{{ field.errors }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+      <button type="submit" class="btn">Register</button>
+    </form>
+  </div>
+</body>
+</html>
