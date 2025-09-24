@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <title> DRIVEEZE DRIVER-LOGIN</title>
+    <style>
+        body {
+            font-family: Arial;
+            background:skyblue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .login{
+            background-color: white;
+            padding: 50px;
+            border-radius: 15px;
+            width: 350px;
+            text-align: center;
+        }
+
+        .login h2 {
+            margin-bottom: 20px;
+            color:rgb(30, 109, 167);
+        }
+        .login input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid wheat;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .login button {
+            width: 108%;
+            padding: 8px;
+            background-color: rgb(30, 109, 167);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition:0.3s;
+        }
+
+        .login button:hover {
+            background-color:rgb(30, 109, 167);
+        }
+
+        .login a {
+            display: block;
+            margin-top: 12px;
+            font-size: 14px;
+            color:rgb(30, 109, 167);
+        }
+
+        .login a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login">
+        
+        <h2>DRIVEEZE DRIVER-LOGIN</h2>
+        <form action="#" method="POST">
+            <input type="text" placeholder="Username" name="username" >
+            <input type="password" placeholder="Password" name="password" >
+            <button type="submit">Login</button>
+        </form>
+        <a href="#">Forgot Password?</a>
+        <a href="#">Create an Account</a>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRIVEEZE USER-LOGIN</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: skyblue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .login {
+            background-color: white;
+            padding: 50px;
+            border-radius: 15px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .login h2 {
+            margin-bottom: 20px;
+            color: rgb(30, 109, 167);
+        }
+
+        .login input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid wheat;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .login button {
+            width: 100%;
+            padding: 12px;
+            background-color: rgb(30, 109, 167);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .login button:hover {
+            background-color: rgb(15, 80, 130);
+        }
+
+        .login a {
+            display: block;
+            margin-top: 12px;
+            font-size: 14px;
+            color: rgb(30, 109, 167);
+            text-decoration: none;
+        }
+
+        .login a:hover {
+            text-decoration: underline;
+        }
+        
+        .messages {
+            margin-bottom: 20px;
+        }
+        
+        .alert {
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            color: white;
+            background-color: #dc3545;
+            font-size: 14px;
+        }
+        
+        .alert-success {
+            background-color: #28a745;
+        }
+        
+        .alert-error {
+            background-color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login">
+        <h2>DRIVEEZE USER-LOGIN</h2>
+        
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        <form action="{% url 'user_login' %}" method="POST">
+            {% csrf_token %}
+            <input type="text" placeholder="Username" name="username" required>
+            <input type="password" placeholder="Password" name="password" required>
+            <button type="submit">Login</button>
+        </form>
+        
+        <a href="{% url 'user_personal_reg' %}">Create an Account</a>
+    </div>
+
+</body>
+</html>

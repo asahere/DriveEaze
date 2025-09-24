@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rent a Driver - Car Details</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #a3d9f7; /* Same light blue */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .form-box {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0px 0px 12px rgba(0,0,0,0.2);
+      width: 350px;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+    label {
+      font-weight: bold;
+      margin-top: 10px;
+      display: block;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    /* Styled link as button */
+    .register-button {
+      display: block;
+      text-align: center;
+      padding: 12px;
+      margin-top: 20px;
+      background: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .register-button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-box">
+    <h2>Car Details</h2>
+    <form action="/" method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+      <label for="car_model">Car Model</label>
+      <input type="text" id="car_model" name="car_model" required>
+
+      <label for="car_image">Car Image</label>
+      <input type="file" id="car_image" name="car_image" accept="image/*" required>
+
+      <label for="rc_book">RC Book (PDF)</label>
+      <input type="file" id="rc_book" name="rc_book" accept="application/pdf" required>
+
+      <label for="insurance">Insurance Book (PDF)</label>
+      <input type="file" id="insurance" name="insurance" accept="application/pdf" required>
+
+      <label for="pollution">Pollution Certificate (PDF)</label>
+      <input type="file" id="pollution" name="pollution" accept="application/pdf" required>
+
+      <button type="submit" class="register-button">Register</button>
+    </form>
+  </div>
+
+</body>
+</html>

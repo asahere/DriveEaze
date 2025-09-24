@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Driver Registration-Step 2</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: skyblue;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 450px;
+    }
+
+    .container h2 {
+      text-align: center;
+      color: #fff;
+      background: rgb(30, 109, 167);
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .form-group input, 
+    .form-group select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .form-group input[type="file"] {
+      border: none;
+    }
+
+    /* Styled link as Register button */
+    .register-btn {
+      display: block;
+      text-align: center;
+      padding: 12px;
+      margin-top: 10px;
+      background: rgb(30, 109, 167);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .register-btn:hover {
+      background: #4640aa;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Driver Registration-Step 2</h2>
+    <form>
+
+      <div class="form-group">
+        <label for="license">Driving License (Upload Image)</label>
+        <input type="file" id="license" name="license" accept="image/*" required>
+      </div>
+
+      <div class="form-group">
+        <label for="aadhar">Aadhar / ID Proof (Upload Image)</label>
+        <input type="file" id="aadhar" name="aadhar" accept="image/*" required>
+      </div>
+
+      <div class="form-group">
+        <label for="expiry">License Expiry Date</label>
+        <input type="date" id="expiry" name="expiry" required>
+      </div>
+
+      <div class="form-group">
+        <label for="vehicle">Vehicle Type</label>
+        <select id="vehicle" name="vehicle" required>
+          <option value="">-- Select Vehicle Type --</option>
+          <option value="car">Car</option>
+          <option value="auto">Auto</option>
+          <option value="bike">Bike</option>
+          <option value="van">Van</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="photo">Profile Photo (Upload Image)</label>
+        <input type="file" id="photo" name="photo" accept="image/*" required>
+      </div>
+
+      <!-- Register button as link -->
+      <a href="driver login.html" class="register-btn">Register</a>
+    </form>
+  </div>
+
+</body>
+</html>

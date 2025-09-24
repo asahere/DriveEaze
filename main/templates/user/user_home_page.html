@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Rent a Driver - Home</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background-color:white;
+        }
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            z-index: 10;
+        }
+        nav .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+        nav ul li {
+            margin: 0 15px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        nav ul li a:hover {
+            text-decoration: underline;
+        }
+
+        /* Hero Section */
+        
+.hero {
+    background: url('https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: white;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+    text-align: center;
+    padding: 0 20px;
+}
+
+
+        .hero h1 {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+        .hero button {
+            background-color: #0077b6;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: white;
+            transition: background 0.3s;
+        }
+        .hero button:hover {
+            background-color: #023e8a;
+        }
+
+        /* Services */
+        .services {
+            padding: 60px 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .service-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 12px;
+            width: 280px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        .service-card img {
+            width: 70px;
+            margin-bottom: 15px;
+        }
+        .service-card h3 {
+            color: #0077b6;
+            margin-bottom: 10px;
+        }
+        .service-card p {
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0077b6;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">🚗 DRIVEEZE</div>
+        <ul>
+            
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="{% url 'user_login' %}">Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Your Ride, Our Responsibility</h1>
+        <h2>Find professional and trusted drivers at your fingertips, 24/7.</h2>
+        <a href="{% url 'user_login' %}"><button>Book a Driver</button></a>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="service-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/2920/2920277.png" alt="Daily Commute">
+            <h3>Daily Commute</h3>
+            <p>Get a driver for your everyday travel needs with safety and comfort.</p>
+        </div>
+        <div class="service-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/854/854878.png" alt="Long Trips">
+            <h3>Long Trips</h3>
+            <p>Book experienced drivers for your vacation or outstation travel.</p>
+        </div>
+        <div class="service-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/3514/3514491.png" alt="Delivery Service">
+            <h3>Delivery Service</h3>
+            <p>Our drivers ensure safe and timely delivery of your goods.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2025 Rent a Driver | All Rights Reserved
+    </footer>
+
+</body>
+</html>
